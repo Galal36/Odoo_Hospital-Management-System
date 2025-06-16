@@ -1,0 +1,20 @@
+{
+    'name': 'HMS',
+    'version': '17.0.1.0.0',
+    'summary': 'Hospital Management System',
+    'category': 'Healthcare',
+    'author': 'Your Name',
+    'depends': ['base', 'mail'],
+    'data': [
+        'security/hms_security.xml',
+        'security/ir.model.access.csv',
+        'views/hms_patient_views.xml',
+        'views/hms_department_views.xml',
+        'views/hms_doctor_views.xml',
+        'views/hms_menus.xml',
+        'reports/patient_report_template.xml',
+        'reports/patient_report.xml',
+    ],
+    'installable': True,
+    'application': True,
+}

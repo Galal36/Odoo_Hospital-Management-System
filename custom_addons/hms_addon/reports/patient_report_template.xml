@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="patient_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="patient">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="oe_structure" t-att-data-oe-model="patient._name" t-att-data-oe-id="patient.id">
+                            <!-- Header Section -->
+                            <div class="row mb-4">
+                                <div class="col-12 text-center">
+                                    <h2 class="text-primary">Patient Medical Report</h2>
+                                </div>
+                            </div>
+
+                            <!-- Patient Information Section -->
+                            <div class="row mb-4">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header bg-primary text-white">
+                                            <h3 class="card-title mb-0">Patient Information</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-6">
+                                                    <table class="table table-borderless">
+                                                        <tr>
+                                                            <th class="text-muted">Full Name:</th>
+                                                            <td><t t-esc="patient.first_name"/> <t t-esc="patient.last_name"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">Age:</th>
+                                                            <td><t t-esc="patient.age"/> years</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">Birth Date:</th>
+                                                            <td><t t-esc="patient.birth_date"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">Email:</th>
+                                                            <td><t t-esc="patient.email"/></td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div class="col-6">
+                                                    <table class="table table-borderless">
+                                                        <tr>
+                                                            <th class="text-muted">Department:</th>
+                                                            <td><t t-esc="patient.department_id.name"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">Blood Type:</th>
+                                                            <td><t t-esc="patient.blood_type"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">PCR Status:</th>
+                                                            <td>
+                                                                <span t-if="patient.pcr" class="badge bg-danger">Positive</span>
+                                                                <span t-else="" class="badge bg-success">Negative</span>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">State:</th>
+                                                            <td>
+                                                                <span t-if="patient.state == 'undetermined'" class="badge bg-secondary">Undetermined</span>
+                                                                <span t-elif="patient.state == 'good'" class="badge bg-success">Good</span>
+                                                                <span t-elif="patient.state == 'fair'" class="badge bg-warning">Fair</span>
+                                                                <span t-elif="patient.state == 'serious'" class="badge bg-danger">Serious</span>
+                                                            </td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Log History Section -->
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header bg-primary text-white">
+                                            <h3 class="card-title mb-0">Log History</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <table class="table table-striped">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Date</th>
+                                                        <th>User</th>
+                                                        <th>Description</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <t t-foreach="patient.log_ids" t-as="log">
+                                                        <tr>
+                                                            <td><t t-esc="log.create_date"/></td>
+                                                            <td><t t-esc="log.create_uid.name"/></td>
+                                                            <td><t t-esc="log.description"/></td>
+                                                        </tr>
+                                                    </t>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo> 

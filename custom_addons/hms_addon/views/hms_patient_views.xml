@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Search View -->
+    <record id="view_hms_patient_search" model="ir.ui.view">
+        <field name="name">hms.patient.search</field>
+        <field name="model">hms.patient</field>
+        <field name="arch" type="xml">
+            <search string="Search Patients">
+                <field name="first_name"/>
+                <field name="last_name"/>
+                <field name="email"/>
+                <field name="blood_type"/>
+                <field name="department_id"/>
+                <field name="state"/>
+                <field name="related_contact_id"/>
+                <filter string="PCR Positive" name="pcr_positive" domain="[('pcr', '=', True)]"/>
+                <filter string="PCR Negative" name="pcr_negative" domain="[('pcr', '=', False)]"/>
+                <filter string="Undetermined" name="state_undetermined" domain="[('state', '=', 'undetermined')]"/>
+                <filter string="Good" name="state_good" domain="[('state', '=', 'good')]"/>
+                <filter string="Fair" name="state_fair" domain="[('state', '=', 'fair')]"/>
+                <filter string="Serious" name="state_serious" domain="[('state', '=', 'serious')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Department" name="group_by_department" context="{'group_by': 'department_id'}"/>
+                    <filter string="Blood Type" name="group_by_blood" context="{'group_by': 'blood_type'}"/>
+                    <filter string="State" name="group_by_state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Tree View -->
+    <record id="view_hms_patient_tree" model="ir.ui.view">
+        <field name="name">hms.patient.tree</field>
+        <field name="model">hms.patient</field>
+        <field name="arch" type="xml">
+            <tree string="Patients" decoration-success="pcr == False" decoration-danger="pcr == True">
+                <field name="first_name"/>
+                <field name="last_name"/>
+                <field name="email"/>
+                <field name="age"/>
+                <field name="blood_type"/>
+                <field name="pcr"/>
+                <field name="state"/>
+                <field name="department_id"/>
+                <field name="cr_ratio"/>
+                <field name="related_contact_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_hms_patient_form" model="ir.ui.view">
+        <field name="name">hms.patient.form</field>
+        <field name="model">hms.patient</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="set_undetermined" string="Undetermined" type="object" class="oe_highlight" invisible="state == 'undetermined'"/>
+                    <button name="set_good" string="Good" type="object" class="oe_highlight" invisible="state == 'good'"/>
+                    <button name="set_fair" string="Fair" type="object" class="oe_highlight" invisible="state == 'fair'"/>
+                    <button name="set_serious" string="Serious" type="object" class="oe_highlight" invisible="state == 'serious'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="undetermined,good,fair,serious"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="first_name" placeholder="First Name"/>
+                            <field name="last_name" placeholder="Last Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="birth_date"/>
+                            <field name="age"/>
+                            <field name="blood_type"/>
+                            <field name="pcr"/>
+                            <field name="email"/>
+                            <field name="related_contact_id"/>
+                        </group>
+                        <group>
+                            <field name="cr_ratio"/>
+                            <field name="department_id"/>
+                            <field name="department_capacity"/>
+                            <field name="image" widget="image" class="oe_avatar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medical Report">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header bg-primary text-white">
+                                            <h3 class="card-title mb-0">Patient Information</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-2 text-center mb-4">
+                                                    <field name="image" widget="image" class="img-fluid rounded-circle" style="max-width: 150px; max-height: 150px;"/>
+                                                </div>
+                                                <div class="col-5">
+                                                    <table class="table table-borderless">
+                                                        <tr>
+                                                            <th class="text-muted">Full Name:</th>
+                                                            <td><field name="first_name"/> <field name="last_name"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">Age:</th>
+                                                            <td><field name="age"/> years</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">Birth Date:</th>
+                                                            <td><field name="birth_date"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">Email:</th>
+                                                            <td><field name="email"/></td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                                <div class="col-5">
+                                                    <table class="table table-borderless">
+                                                        <tr>
+                                                            <th class="text-muted">Department:</th>
+                                                            <td><field name="department_id"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">Blood Type:</th>
+                                                            <td><field name="blood_type"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">PCR Status:</th>
+                                                            <td>
+                                                                <field name="pcr" widget="boolean_toggle"/>
+                                                            </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="text-muted">State:</th>
+                                                            <td><field name="state"/></td>
+                                                        </tr>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-4">
+                                <div class="col-12">
+                                    <div class="card">
+                                        <div class="card-header bg-primary text-white">
+                                            <h3 class="card-title mb-0">Log History</h3>
+                                        </div>
+                                        <div class="card-body">
+                                            <field name="log_ids" readonly="1">
+                                                <tree>
+                                                    <field name="create_date"/>
+                                                    <field name="create_uid"/>
+                                                    <field name="description"/>
+                                                </tree>
+                                            </field>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="History">
+                            <field name="history"/>
+                        </page>
+                        <page string="Address">
+                            <field name="address"/>
+                        </page>
+                        <page string="Doctors" groups="hms_addon.group_hms_manager">
+                            <field name="doctor_ids" widget="many2many_tags"/>
+                        </page>
+                        <page string="Log History">
+                            <field name="log_ids" readonly="1">
+                                <tree>
+                                    <field name="create_date"/>
+                                    <field name="description"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_hms_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hms.patient</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="view_hms_patient_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first patient
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_hms_patient"
+              name="Patients"
+              parent="menu_hms_root"
+              action="action_hms_patient"
+              sequence="1"/>
+</odoo>
